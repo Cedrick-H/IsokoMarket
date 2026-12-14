@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-surface font-sans text-ink antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { @apply font-bold tracking-tight; }
+  img { @apply max-w-full; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[.98]; }
+  .btn-primary { @apply bg-brand text-white shadow-sm hover:bg-brand-dark; }
+  .btn-yellow { @apply bg-brand-yellow text-ink hover:brightness-95; }
+  .btn-outline { @apply border border-brand text-brand hover:bg-brand hover:text-white; }
+  .btn-ghost { @apply text-ink hover:bg-brand/10; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-lg { @apply px-7 py-3.5 text-base; }
+  .card { @apply rounded-2xl border border-black/5 bg-white shadow-card; }
+  .input { @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-gray-100; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .section-title { @apply text-2xl font-extrabold text-ink sm:text-3xl; }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-gray-200/70 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.4s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/60 before:to-transparent; }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-gray-500; }
+  .td { @apply px-4 py-3 align-middle text-sm; }
+}
+
+.print-portal { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  body.printing-receipt #root { display: none !important; }
+  body.printing-receipt .print-portal { display: block !important; }
+  body:not(.printing-receipt) * { visibility: hidden; }
+  body:not(.printing-receipt) .print-area, body:not(.printing-receipt) .print-area * { visibility: visible; }
+  body:not(.printing-receipt) .print-area { position: absolute; inset: 0; width: 100%; background: white; padding: 24px; }
+}
